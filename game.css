@@ -93,6 +93,7 @@ body {
   --wood: color-mix(in srgb, #edc387 77%, var(--palette-paper));
   --track: color-mix(in srgb, #392410 72%, var(--palette-accent));
   --mark: #006c5e;
+  --last-move: #595959;
   position: relative;
   display: block;
   direction: ltr;
@@ -300,7 +301,7 @@ body {
   color: #211709;
 }
 #points [data-last] .spot {
-  outline: 0.8cqi dashed var(--mark);
+  outline: 0.8cqi dashed var(--last-move);
   outline-offset: 0.25cqi;
 }
 #points [data-origin] .spot:after,
@@ -313,8 +314,10 @@ body {
   border: 0.7cqi solid var(--mark);
   border-radius: 50%;
 }
-#points [data-origin] .spot:after {
+/* A legal destination takes precedence while the player selects or drags a piece. */
+#points [data-origin]:not([data-choice]) .spot:not([data-hint]):after {
   border-style: dotted;
+  border-color: var(--last-move);
 }
 #points:not([data-dragging]) [data-hint]:not([data-p='0']):after {
   inset: -12%;

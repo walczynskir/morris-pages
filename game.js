@@ -8,14 +8,14 @@ import {
 } from './vendor/games-chest-ui/shared-undo-redo.js?v=1.52.0-morris.0-0da6ef520ef4';
 import { createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js?v=1.52.0-morris.0-0da6ef520ef4';
 import { mountHistoryOrder, mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.52.0-morris.0-0da6ef520ef4';
-import { boards } from './boards.js?v=0.6.4';
-import { exampleMove } from './examples.js?v=0.6.4';
-import { actions, phase } from './engine.js?v=0.6.4';
-import { levels, choose } from './computer.js?v=0.6.4';
-import { restore, replay, record, restart, human, key, achievements, merge, schema } from './session.js?v=0.6.4';
-import { finishAction, submitPending, acknowledge, visibleRewards, portablePreferences } from './coins.js?v=0.6.4';
-import { mountBoard, diagram } from './view.js?v=0.6.4';
-import { copy } from './strings.js?v=0.6.4';
+import { boards } from './boards.js?v=0.6.5';
+import { exampleMove } from './examples.js?v=0.6.5';
+import { actions, phase } from './engine.js?v=0.6.5';
+import { levels, choose } from './computer.js?v=0.6.5';
+import { restore, replay, record, restart, human, key, achievements, merge, schema } from './session.js?v=0.6.5';
+import { finishAction, submitPending, acknowledge, visibleRewards, portablePreferences } from './coins.js?v=0.6.5';
+import { mountBoard, diagram } from './view.js?v=0.6.5';
+import { copy } from './strings.js?v=0.6.5';
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement,
@@ -182,7 +182,7 @@ function think() {
         commit(choose(s, data.match.options.level, { ms: 65 }));
     };
     try {
-      worker = new Worker('./worker.js?v=0.6.4', { type: 'module' });
+      worker = new Worker('./worker.js?v=0.6.5', { type: 'module' });
     } catch {
       return fallback();
     }
@@ -272,6 +272,13 @@ function select(i, draggedFrom) {
     paint();
   }
 }
+function pieceChip(side) {
+  const chip = create('span', '');
+  chip.className = 'chip';
+  chip.dataset.p = side;
+  chip.setAttribute('aria-hidden', 'true');
+  return chip;
+}
 function group(id, label, keys) {
   const field = create('fieldset', ''),
     legend = create('legend', '');
@@ -310,7 +317,9 @@ function group(id, label, keys) {
       option.append(input, tile);
     } else {
       option.className = 'gc-new-game-dialog__option';
-      option.append(input, t()[k]);
+      option.append(input);
+      if (id === 'colour') option.append(pieceChip(human({ colour: k })));
+      option.append(t()[k]);
     }
     wrap.append(option);
   }
@@ -428,9 +437,7 @@ function paint(animate = false) {
   document.querySelectorAll('.seat').forEach((el, i) => {
     const side = i ? 3 - p : p;
     const colour = side === 1 ? txt.white : txt.black;
-    const chip = create('span', '');
-    chip.className = 'chip';
-    chip.dataset.p = side;
+    const chip = pieceChip(side);
     if (side === p && s.turn === p && phase(s) === 'place') chip.setAttribute('data-reserve', '');
     const counts = create('small', ''),
       total = s.reserve[side] + s.count[side];
