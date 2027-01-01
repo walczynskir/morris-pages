@@ -1,21 +1,21 @@
-import { bindGamePageFullscreen, mountGamePage } from './vendor/games-chest-ui/game-page.js?v=1.52.0-morris.0-0da6ef520ef4';
-import { mountGameHeader } from './vendor/games-chest-ui/game-header.js?v=1.52.0-morris.0-0da6ef520ef4';
-import { bindSettingsInfo, mountSettingsDialog, mountSettingsRadio } from './vendor/games-chest-ui/shared-settings.js?v=1.52.0-morris.0-0da6ef520ef4';
+import { bindGamePageFullscreen, mountGamePage } from './vendor/games-chest-ui/game-page.js?v=1.52.0-morris.1-3f0defe03d4e';
+import { mountGameHeader } from './vendor/games-chest-ui/game-header.js?v=1.52.0-morris.1-3f0defe03d4e';
+import { bindSettingsInfo, mountSettingsDialog, mountSettingsRadio } from './vendor/games-chest-ui/shared-settings.js?v=1.52.0-morris.1-3f0defe03d4e';
 import {
   createUndoHistory,
   renderUndoButtons,
   undoRedoText,
-} from './vendor/games-chest-ui/shared-undo-redo.js?v=1.52.0-morris.0-0da6ef520ef4';
-import { createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js?v=1.52.0-morris.0-0da6ef520ef4';
-import { mountHistoryOrder, mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.52.0-morris.0-0da6ef520ef4';
-import { boards } from './boards.js?v=0.7.0';
-import { exampleMove } from './examples.js?v=0.7.0';
-import { actions, phase } from './engine.js?v=0.7.0';
-import { levels, choose } from './computer.js?v=0.7.0';
-import { restore, replay, record, restart, human, key, achievements, merge, schema, colourChoices } from './session.js?v=0.7.0';
-import { finishAction, submitPending, acknowledge, visibleRewards, portablePreferences } from './coins.js?v=0.7.0';
-import { mountBoard, diagram } from './view.js?v=0.7.0';
-import { copy } from './strings.js?v=0.7.0';
+} from './vendor/games-chest-ui/shared-undo-redo.js?v=1.52.0-morris.1-3f0defe03d4e';
+import { createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js?v=1.52.0-morris.1-3f0defe03d4e';
+import { mountHistoryOrder, mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.52.0-morris.1-3f0defe03d4e';
+import { boards } from './boards.js?v=0.7.1';
+import { exampleMove } from './examples.js?v=0.7.1';
+import { actions, phase } from './engine.js?v=0.7.1';
+import { levels, choose } from './computer.js?v=0.7.1';
+import { restore, replay, record, restart, human, key, achievements, merge, schema, colourChoices } from './session.js?v=0.7.1';
+import { finishAction, submitPending, acknowledge, visibleRewards, portablePreferences } from './coins.js?v=0.7.1';
+import { mountBoard, diagram } from './view.js?v=0.7.1';
+import { copy } from './strings.js?v=0.7.1';
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement,
@@ -206,7 +206,7 @@ function think() {
         commit(choose(s, data.match.options.level, { ms: 65 }));
     };
     try {
-      worker = new Worker('./worker.js?v=0.7.0', { type: 'module' });
+      worker = new Worker('./worker.js?v=0.7.1', { type: 'module' });
     } catch {
       return fallback();
     }

@@ -1,6 +1,6 @@
-import { initial, play } from './engine.js?v=0.7.0';
-import { boards } from './boards.js?v=0.7.0';
-import { levels } from './computer.js?v=0.7.0';
+import { initial, play } from './engine.js?v=0.7.1';
+import { boards } from './boards.js?v=0.7.1';
+import { levels } from './computer.js?v=0.7.1';
 
 export const key = 'morris-v1';
 export const config = { variant: 'classic', level: 'medium', colour: 'white', starter: 'random' };
