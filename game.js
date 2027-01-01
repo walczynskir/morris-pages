@@ -8,14 +8,14 @@ import {
 } from './vendor/games-chest-ui/shared-undo-redo.js?v=1.52.0-morris.0-0da6ef520ef4';
 import { createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js?v=1.52.0-morris.0-0da6ef520ef4';
 import { mountHistoryOrder, mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.52.0-morris.0-0da6ef520ef4';
-import { boards } from './boards.js?v=0.6.3';
-import { exampleMove } from './examples.js?v=0.6.3';
-import { actions, phase } from './engine.js?v=0.6.3';
-import { levels, choose } from './computer.js?v=0.6.3';
-import { restore, replay, record, restart, human, key, achievements, merge, schema } from './session.js?v=0.6.3';
-import { finishAction, submitPending, acknowledge, visibleRewards, portablePreferences } from './coins.js?v=0.6.3';
-import { mountBoard, diagram } from './view.js?v=0.6.3';
-import { copy } from './strings.js?v=0.6.3';
+import { boards } from './boards.js?v=0.6.4';
+import { exampleMove } from './examples.js?v=0.6.4';
+import { actions, phase } from './engine.js?v=0.6.4';
+import { levels, choose } from './computer.js?v=0.6.4';
+import { restore, replay, record, restart, human, key, achievements, merge, schema } from './session.js?v=0.6.4';
+import { finishAction, submitPending, acknowledge, visibleRewards, portablePreferences } from './coins.js?v=0.6.4';
+import { mountBoard, diagram } from './view.js?v=0.6.4';
+import { copy } from './strings.js?v=0.6.4';
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement,
@@ -182,7 +182,7 @@ function think() {
         commit(choose(s, data.match.options.level, { ms: 65 }));
     };
     try {
-      worker = new Worker('./worker.js?v=0.6.3', { type: 'module' });
+      worker = new Worker('./worker.js?v=0.6.4', { type: 'module' });
     } catch {
       return fallback();
     }

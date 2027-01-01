@@ -1,5 +1,5 @@
-import { boards } from './boards.js?v=0.6.3';
-export { drawBy } from './boards.js?v=0.6.3';
+import { boards } from './boards.js?v=0.6.4';
+export { drawBy } from './boards.js?v=0.6.4';
 
 export function initial(variant = 'classic', turn = 1) {
   const { ids, pieces } = boards[variant];
