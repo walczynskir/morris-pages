@@ -1,5 +1,5 @@
-const release = "0.7.1";
-const revision = "fafeca364b78e03931c857ec3623051149f99be1894d65b096909bb3e861e766";
+const release = "0.7.2";
+const revision = "79bc6eb6aa738ba08ae5c251f24903e51c64d23fe95c13014bf992334b2696f3";
 const files = [
   "apple-touch-icon.png",
   "boards.js",

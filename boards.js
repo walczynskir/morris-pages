@@ -1,4 +1,4 @@
-import { corners, small, spiral, hex, pentagon } from './layouts.js?v=0.7.1';
+import { corners, small, spiral, hex, pentagon } from './layouts.js?v=0.7.2';
 
 // The point number is the index in all arrays. Index zero is never playable.
 export function board(id, pieces, points, lines, rules = {}) {
