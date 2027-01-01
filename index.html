@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pl" dir="ltr" data-theme="classic" data-gc-palette="classic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e5838">
+  <title>Młynek</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Młynek">
+  <meta name="description" content="Młynek">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="a4d24ffd-fa55-44e7-8c3b-dc5a5e42a2f2"
+    data-domains="morris.games-chest.com" data-tag="morris" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-palettes.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-components.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/classic-control-borders.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-game.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/game-header.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/contrast-control.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-theme-gallery.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/progress-bar.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/progress-overview.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/chest-coins.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/level-slider.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/history-panel.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-undo-redo.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-player-editor.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/player-avatar.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-victory.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/game-toolbar.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/games-chest-menu.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/new-game-button.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/new-game-dialog.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/dialog-window.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/help-dialog.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/dialog-buttons.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-settings.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-welcome.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/game-panel.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/game-page.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/shared-footer.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="vendor/games-chest-ui/game-update.css?v=1.52.0-morris.0-0da6ef520ef4">
+  <link rel="stylesheet" href="game.css?v=0.6.1">
+  <link rel="modulepreload" href="vendor/games-chest-ui/game-header.js?v=1.52.0-morris.0-0da6ef520ef4">
+  <script defer src="vendor/games-chest-ui/shared-theme-gallery.js?v=1.52.0-morris.0-0da6ef520ef4"></script>
+  <script defer src="vendor/games-chest-ui/new-game-button.js?v=1.52.0-morris.0-0da6ef520ef4"></script>
+  <script defer src="vendor/games-chest-ui/new-game-dialog.js?v=1.52.0-morris.0-0da6ef520ef4"></script>
+  <script defer src="vendor/games-chest-ui/dialog-window.js?v=1.52.0-morris.0-0da6ef520ef4"></script>
+  <script defer src="vendor/games-chest-ui/shared-welcome.js?v=1.52.0-morris.0-0da6ef520ef4"></script>
+  <script defer src="vendor/games-chest-ui/games-chest-menu.js?v=1.52.0-morris.0-0da6ef520ef4" data-game="morris"></script>
+  <script defer src="vendor/games-chest-ui/chest-coins-game.js?v=1.52.0-morris.0-0da6ef520ef4" data-coin-game="morris"></script>
+  <script defer src="vendor/games-chest-ui/progress-overview.js?v=1.52.0-morris.0-0da6ef520ef4"></script>
+  <script defer src="vendor/games-chest-ui/help-dialog.js?v=1.52.0-morris.0-0da6ef520ef4"></script>
+  <script defer src="vendor/games-chest-ui/game-toolbar.js?v=1.52.0-morris.0-0da6ef520ef4"></script>
+  <script defer src="vendor/games-chest-ui/shared-preferences.js?v=1.52.0-morris.0-0da6ef520ef4"></script>
+  <script defer src="vendor/games-chest-ui/shared-footer.js?v=1.52.0-morris.0-0da6ef520ef4"></script>
+  <script defer src="vendor/games-chest-ui/level-slider.js?v=1.52.0-morris.0-0da6ef520ef4"></script>
+  <script defer src="vendor/games-chest-ui/shared-progress-backup.js?v=1.52.0-morris.0-0da6ef520ef4"></script>
+  <script defer src="vendor/games-chest-ui/shared-victory.js?v=1.52.0-morris.0-0da6ef520ef4"></script>
+  <script id="game-entry" type="module" src="game.js?v=0.6.1"
+    data-pwa-install="vendor/games-chest-ui/game-install.js?v=1.52.0-morris.0-0da6ef520ef4"
+    data-pwa-update="vendor/games-chest-ui/game-update.js?v=1.52.0-morris.0-0da6ef520ef4"></script>
+</head>
+<body>
+  <div id="game-page" data-gc-page-toolbar="side" data-gc-page-theme>
+    <header id="game-header" class="gc-theme-header">
+      <h1 id="brand"><img data-gc-game-icon src="icon-192.png?v=3" width="40" height="40" alt="">
+        <span data-gc-header-title><span data-copy="title">Młynek</span></span>
+      </h1>
+      <select id="language" aria-label="Język">
+        <option value="de" lang="de">Deutsch</option>
+        <option value="en" lang="en">English</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="it" lang="it">Italiano</option>
+        <option value="pl" lang="pl">Polski</option>
+        <option value="uk" lang="uk">Українська</option>
+        <option value="ar" lang="ar">العربية</option>
+        <option value="hi" lang="hi">हिन्दी</option>
+        <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      </select>
+      <button id="theme" type="button" class="gc-theme-trigger">Klasyczny</button>
+      <button id="contrast" type="button" data-gc-contrast aria-pressed="false" data-copy="contrast">Kontrast</button>
+      <label id="text-size"><input id="large" type="checkbox">
+        <span aria-hidden="true">A+</span>
+        <span class="gc-game-header__text-size-name" data-copy="largeText">Większy tekst</span>
+      </label>
+    </header>
+
+    <main>
+      <button type="button" id="my-progress"></button>
+      <nav id="toolbar" class="game-toolbar" aria-label="Sterowanie grą">
+        <div id="new-game-controls"></div>
+        <div class="game-tools">
+          <button id="game-picker-button" data-gc-action="games" type="button" aria-haspopup="dialog" aria-controls="game-picker">
+            <svg data-gc-toolbar-icon aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+            <span data-gc-toolbar-label>Inne gry</span>
+          </button>
+          <button id="undo" type="button" class="undo-redo-button" data-gc-action="undo" hidden><span data-gc-toolbar-icon class="undo-redo-icon" aria-hidden="true">↶</span><span class="undo-redo-label" data-gc-toolbar-label></span></button>
+          <button id="redo" type="button" class="undo-redo-button" data-gc-action="redo" hidden><span data-gc-toolbar-icon class="undo-redo-icon" aria-hidden="true">↷</span><span class="undo-redo-label" data-gc-toolbar-label></span></button>
+          <button id="fullscreen" type="button" data-gc-action="fullscreen" aria-labelledby="fullscreen-label" aria-pressed="false">
+            <span data-gc-toolbar-icon aria-hidden="true">⛶</span><span id="fullscreen-label" data-gc-toolbar-label>Pełny ekran</span>
+          </button>
+          <button id="help" type="button" data-gc-action="help" aria-labelledby="help-label" aria-haspopup="dialog" aria-controls="help-dialog">
+            <span data-gc-toolbar-icon aria-hidden="true">?</span><span id="help-label" data-gc-toolbar-label data-copy="help">Jak grać?</span>
+          </button>
+          <button id="settings-button" type="button" class="shared-settings-button" data-gc-action="settings" aria-labelledby="settings-label" aria-haspopup="dialog" aria-controls="settings">
+            <span id="settings-label" data-gc-toolbar-label data-copy="settings">Ustawienia</span>
+          </button>
+        </div>
+      </nav>
+      <section id="board" tabindex="-1">
+        <div id="seats"><div class="seat"></div><div data-gc-toolbar-anchor></div><div class="seat"></div></div>
+        <div id="surface"><div id="points" class="wood" dir="ltr" role="group"></div></div>
+        <div id="statusbar"><p id="instructions" role="status" aria-live="polite"></p></div>
+          <div id="history" class="gc-history-panel">
+            <div class="gc-history-panel__triggers"><button id="history-title" type="button" data-gc-history-trigger="history" aria-controls="history-panel" aria-expanded="false">
+              <span class="gc-history-panel__trigger-label" data-copy="history"></span>
+            </button></div>
+            <section id="history-panel" class="gc-history-panel__section" aria-labelledby="history-title" hidden>
+              <div class="gc-history-panel__header"><button type="button" data-gc-history-close>×</button></div>
+              <div class="gc-history-panel__scroll" data-gc-history-scroll tabindex="0"><div id="order"></div><ol id="log"></ol></div>
+            </section>
+          </div>
+      </section>
+    </main>
+    <footer class="game-footer" data-gc-footer>
+  <section class="support-causes" aria-labelledby="support-title" translate="no">
+    <h2 id="support-title" data-footer-copy="title">Dobra gra może zrobić coś dobrego.</h2>
+    <p data-footer-copy="intro">Jeśli chcesz, wesprzyj pomoc osobom dotkniętym wojną w Ukrainie lub psom i kotom w Gdyni.</p>
+    <div class="support-links">
+      <a href="https://www.pah.org.pl/gdzie-dzialamy/ukraina/" target="_blank" rel="noopener noreferrer"><b aria-hidden="true">🇺🇦</b> <span data-footer-copy="ukraine">Pomoc Ukrainie · PAH</span> <b aria-hidden="true">↗</b></a>
+      <a href="https://ciapkowo.pl/" target="_blank" rel="noopener noreferrer"><b aria-hidden="true">🐾</b> <span data-footer-copy="shelter">Pomoc psom i kotom · Ciapkowo w Gdyni</span> <b aria-hidden="true">↗</b></a>
+    </div>
+    <p class="support-note" data-footer-copy="note">Linki prowadzą do oficjalnych stron organizacji. Nie zbieramy wpłat ani nie pobieramy prowizji.</p>
+  </section>
+  <div class="footer-details">
+    <a id="credits-link" href="credits.html" data-footer-copy="credits" translate="no">Autorzy i licencje</a>
+    <span id="footer-version" translate="no">v0.6.1</span>
+    <span id="save-note" role="status" translate="no"></span>
+  </div>
+</footer>
+  </div>
+
+  <dialog id="settings" class="shared-settings" aria-labelledby="settings-title">
+    <div class="settings-shell">
+      <header class="settings-header">
+        <h2 id="settings-title">Ustawienia</h2>
+      </header>
+      <div class="settings-body">
+        <p class="settings-summary" data-copy="auto"></p>
+        <div id="players"></div><div id="speed"></div>
+        <div class="setting-item"><div data-gc-info-for="hints-help"><label><input id="hints" type="checkbox"> <span data-copy="hints"></span></label></div>
+          <p class="setting-description" id="hints-help" data-copy="hintsHelp" hidden></p></div>
+        <div class="setting-item"><div data-gc-info-for="last-help"><label><input id="last" type="checkbox"> <span data-copy="last"></span></label></div>
+          <p class="setting-description" id="last-help" data-copy="lastHelp" hidden></p></div>
+        <div class="setting-item"><div data-gc-info-for="numbers-help"><label><input id="numbers" type="checkbox"> <span data-copy="numbers"></span></label></div>
+          <p class="setting-description" id="numbers-help" data-copy="numbersHelp" hidden></p></div>
+        <div class="setting-item"><div data-gc-info-for="motion-help"><label><input id="motion" type="checkbox"> <span data-copy="motion"></span></label></div>
+          <p class="setting-description" id="motion-help" data-copy="motionHelp" hidden></p></div>
+        <div data-gc-settings-undo></div>
+        <div data-gc-settings-toolbar="morris" data-gc-toolbar-default="auto"></div>
+        <section data-gc-settings-backup></section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="help-dialog">
+    <div id="how"></div>
+  </dialog>
+
+  <dialog id="progress">
+    <dl id="progress-metrics"></dl>
+  </dialog>
+
+  <dialog id="game-picker"></dialog>
+
+  <dialog id="new-game-dialog" class="gc-new-game-dialog">
+    <form method="dialog" class="gc-new-game-dialog__layout">
+      <header class="gc-new-game-dialog__header"><h2 data-copy="newGame">Nowa gra</h2></header>
+      <div class="gc-new-game-dialog__body">
+        <p id="reset-warning" data-gc-dialog-warning></p>
+        <div id="options-body">
+          <div id="variant"></div><div id="level"></div><div id="colour"></div><div id="starter"></div>
+        </div>
+        <p id="start-error" role="alert" hidden data-copy="newGameSaveError"></p>
+      </div>
+      <div class="gc-new-game-dialog__footer"><div class="gc-new-game-dialog__actions">
+        <button type="button" class="gc-dialog-button" data-gc-dialog-cancel>Anuluj</button>
+        <button value="restart" class="gc-dialog-button primary gc-theme-action" data-copy="newGame">Nowa gra</button>
+      </div></div>
+    </form>
+  </dialog>
+
+  <dialog id="import-confirm">
+    <p data-gc-confirmation-description id="import-description" data-copy="backup"></p>
+    <div data-gc-dialog-footer><button type="button" class="gc-dialog-button" data-gc-confirmation-cancel data-copy="cancel"></button>
+    <button type="button" class="gc-dialog-button primary" data-gc-confirmation-accept data-copy="importBackup"></button></div>
+  </dialog>
+  <dialog id="themes"></dialog>
+</body>
+</html>
