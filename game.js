@@ -1,6 +1,6 @@
 import { bindGamePageFullscreen, mountGamePage } from './vendor/games-chest-ui/game-page.js?v=1.52.0-morris.0-0da6ef520ef4';
 import { mountGameHeader } from './vendor/games-chest-ui/game-header.js?v=1.52.0-morris.0-0da6ef520ef4';
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.52.0-morris.0-0da6ef520ef4';
+import { bindSettingsInfo, mountSettingsDialog, mountSettingsRadio } from './vendor/games-chest-ui/shared-settings.js?v=1.52.0-morris.0-0da6ef520ef4';
 import {
   createUndoHistory,
   renderUndoButtons,
@@ -8,14 +8,14 @@ import {
 } from './vendor/games-chest-ui/shared-undo-redo.js?v=1.52.0-morris.0-0da6ef520ef4';
 import { createAvatarEditor } from './vendor/games-chest-ui/shared-player-editor.js?v=1.52.0-morris.0-0da6ef520ef4';
 import { mountHistoryOrder, mountHistoryPanel } from './vendor/games-chest-ui/history-panel.js?v=1.52.0-morris.0-0da6ef520ef4';
-import { boards } from './boards.js?v=0.6.5';
-import { exampleMove } from './examples.js?v=0.6.5';
-import { actions, phase } from './engine.js?v=0.6.5';
-import { levels, choose } from './computer.js?v=0.6.5';
-import { restore, replay, record, restart, human, key, achievements, merge, schema } from './session.js?v=0.6.5';
-import { finishAction, submitPending, acknowledge, visibleRewards, portablePreferences } from './coins.js?v=0.6.5';
-import { mountBoard, diagram } from './view.js?v=0.6.5';
-import { copy } from './strings.js?v=0.6.5';
+import { boards } from './boards.js?v=0.7.0';
+import { exampleMove } from './examples.js?v=0.7.0';
+import { actions, phase } from './engine.js?v=0.7.0';
+import { levels, choose } from './computer.js?v=0.7.0';
+import { restore, replay, record, restart, human, key, achievements, merge, schema, colourChoices } from './session.js?v=0.7.0';
+import { finishAction, submitPending, acknowledge, visibleRewards, portablePreferences } from './coins.js?v=0.7.0';
+import { mountBoard, diagram } from './view.js?v=0.7.0';
+import { copy } from './strings.js?v=0.7.0';
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement,
@@ -80,6 +80,30 @@ const help = GamesChestHelpDialog.mount($('help-dialog'), {
   opener: $('help'),
   restoreFocus: () => GamesChestToolbar.focus($('help')),
 });
+function mountPiecePreference(host) {
+  const radio = mountSettingsRadio(host, {
+    id: 'colour',
+    values: colourChoices,
+    onChange: colour => change({ next: { ...prefs().next, colour } }),
+  });
+  const row = create('div', '');
+  row.className = 'setting-row';
+  row.dataset.gcInfoFor = 'colour-help';
+  $('colour-label').classList.add('setting-name');
+  row.append(host.querySelector('.setting-caption'));
+  const note = create('p', '');
+  note.id = 'colour-help';
+  note.className = 'setting-description';
+  note.dataset.copy = 'colourHelp';
+  note.hidden = true;
+  host.prepend(row);
+  host.append(note);
+  for (const input of host.querySelectorAll('input')) {
+    input.after(pieceChip(input.value === 'random' ? 'random' : human({ colour: input.value })));
+  }
+  return radio;
+}
+const piecePreference = mountPiecePreference($('colour'));
 const settings = mountSettingsDialog($('settings'), {
   opener: $('settings-button'),
   sharedWindow: true,
@@ -182,7 +206,7 @@ function think() {
         commit(choose(s, data.match.options.level, { ms: 65 }));
     };
     try {
-      worker = new Worker('./worker.js?v=0.6.5', { type: 'module' });
+      worker = new Worker('./worker.js?v=0.7.0', { type: 'module' });
     } catch {
       return fallback();
     }
@@ -317,9 +341,7 @@ function group(id, label, keys) {
       option.append(input, tile);
     } else {
       option.className = 'gc-new-game-dialog__option';
-      option.append(input);
-      if (id === 'colour') option.append(pieceChip(human({ colour: k })));
-      option.append(t()[k]);
+      option.append(input, t()[k]);
     }
     wrap.append(option);
   }
@@ -333,7 +355,6 @@ function openOptions(opener, options) {
   $('reset-warning').hidden = !partway();
   $('reset-warning').textContent = savedResult() ? t().restartRecorded : t().restartLoss;
   group('variant', t().variant, Object.keys(boards));
-  group('colour', t().colour, ['white', 'black']);
   group('starter', t().starterRule, ['random', 'you', 'cpu']);
   level.set({
     levels: choices(levels),
@@ -524,6 +545,12 @@ function render() {
     create('p', txt.resume),
     comparison,
   );
+  piecePreference.render({
+    label: txt.colour,
+    timing: txt.colourTiming,
+    labels: colourChoices.map(value => txt[value]),
+    value: p.next.colour,
+  });
   settings.render(lang);
   speed.set({
     levels: choices(['slow', 'normal', 'fast']),

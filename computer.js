@@ -1,5 +1,5 @@
-import { boards } from './boards.js?v=0.6.5';
-import { advance, actions, position } from './engine.js?v=0.6.5';
+import { boards } from './boards.js?v=0.7.0';
+import { advance, actions, position } from './engine.js?v=0.7.0';
 
 const win = 100000;
 const profiles = {

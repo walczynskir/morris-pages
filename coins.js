@@ -1,4 +1,4 @@
-import { achievements, record } from './session.js?v=0.6.5';
+import { achievements, record } from './session.js?v=0.7.0';
 
 // Store only IDs alongside the first result, in the same localStorage write.
 // An interrupted handoff can be retried even if the player already moved on.

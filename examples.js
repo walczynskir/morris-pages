@@ -1,4 +1,4 @@
-import { initial, play } from './engine.js?v=0.6.5';
+import { initial, play } from './engine.js?v=0.7.0';
 
 // The first example follows the supplied game. Each other example starts
 // with alternating placements and shows a legal slide closing one mill.

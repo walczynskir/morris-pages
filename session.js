@@ -1,6 +1,6 @@
-import { initial, play } from './engine.js?v=0.6.5';
-import { boards } from './boards.js?v=0.6.5';
-import { levels } from './computer.js?v=0.6.5';
+import { initial, play } from './engine.js?v=0.7.0';
+import { boards } from './boards.js?v=0.7.0';
+import { levels } from './computer.js?v=0.7.0';
 
 export const key = 'morris-v1';
 export const config = { variant: 'classic', level: 'medium', colour: 'white', starter: 'random' };
@@ -18,12 +18,14 @@ export const defaults = {
   speed: 'normal',
   next: config,
 };
-export const validConfig = (c) =>
+export const colourChoices = ['white', 'black', 'random'];
+const validNext = (c) =>
   !!c &&
   Object.hasOwn(boards, c.variant) &&
   levels.includes(c.level) &&
-  ['white', 'black'].includes(c.colour) &&
+  colourChoices.includes(c.colour) &&
   ['random', 'you', 'cpu'].includes(c.starter);
+export const validConfig = (c) => validNext(c) && c.colour !== 'random';
 export const human = (c) => (c.colour === 'white' ? 1 : 2);
 export const validResults = (r) =>
   r &&
@@ -54,6 +56,8 @@ function gameId() {
   ).join('');
 }
 export function match(options, random = Math.random) {
+  // The preference can be random. A saved match always has a concrete side.
+  if (options.colour === 'random') options = { ...options, colour: random() < 0.5 ? 'white' : 'black' };
   const turn =
     options.starter === 'random'
       ? random() < 0.5
@@ -106,18 +110,19 @@ export function record(data, game, abandon = false) {
   };
   return { ...data, results: { ...data.results, [id]: row } };
 }
-export function restart(data, game, options) {
-  if (!validConfig(options)) throw Error('Invalid match');
+export function restart(data, game, options, random = Math.random) {
+  const next = { ...options, colour: data.preferences.next.colour };
+  if (!validNext(next)) throw Error('Invalid match');
   return {
     ...record(data, game, true),
-    preferences: { ...data.preferences, next: options },
-    match: match(options),
+    preferences: { ...data.preferences, next },
+    match: match(next, random),
   };
 }
 export function restore(raw) {
   if (raw === null) return { match: match(config), preferences: defaults, results: {}, unlocked: [] };
   const data = JSON.parse(raw);
-  if (!validConfig(data.match.options) || !validConfig(data.preferences.next) || !validResults(data.results))
+  if (!validConfig(data.match.options) || !validNext(data.preferences.next) || !validResults(data.results))
     throw Error('Invalid save');
   if (data.pendingGC !== undefined && (!Array.isArray(data.pendingGC) ||
       !data.pendingGC.every((id) => typeof id === 'string' && Object.hasOwn(data.results, id))))
@@ -156,7 +161,7 @@ export function schema(languages) {
     game: 'morris',
     languages,
     options: {
-      next: validConfig,
+      next: validNext,
       hints: bool,
       last: bool,
       motion: bool,
