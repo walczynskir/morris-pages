@@ -1,6 +1,6 @@
-import { variantText } from './variants.js?v=0.6.2';
-import { helpText } from './help.js?v=0.6.2';
-import { common, languages } from './common.js?v=0.6.2';
+import { variantText } from './variants.js?v=0.6.3';
+import { helpText } from './help.js?v=0.6.3';
+import { common, languages } from './common.js?v=0.6.3';
 const translations = {
   coinInfo:
     'Za ukończenie partii otrzymasz GC także przy remisie lub przegranej. Wygrana daje premię. Przerwanie partii nie daje GC.|A finished game earns GC even on a draw or loss. Winning adds a bonus. Abandoning a game earns nothing.|Al terminar ganas GC incluso si empatas o pierdes. Vencer da una bonificación. Abandonar no da GC.|Auch bei einem Remis oder einer Niederlage erhältst du GC. Ein Sieg bringt einen Bonus. Ein Abbruch bringt keine GC.|完成对局即可获得 GC，平局或落败也算。获胜有额外奖励。中途放弃没有奖励。|खेल पूरा करने पर हार या ड्रॉ में भी GC मिलते हैं। जीत पर बोनस मिलता है। बीच में छोड़ने पर कुछ नहीं मिलता।|Vous gagnez des GC en terminant une partie, même en cas de défaite ou de nul. La victoire rapporte un bonus. Un abandon ne rapporte rien.|تكسب GC عند إكمال المباراة حتى لو تعادلت أو خسرت. يمنحك الفوز مكافأة إضافية. لا تكسب شيئًا عند الانسحاب.|Ottieni GC anche in caso di pareggio o sconfitta. La vittoria dà un bonus. Se abbandoni non guadagni nulla.|За завершену партію Ви отримуєте GC навіть у разі нічиєї або поразки. Перемога дає бонус. За перервану партію GC не нараховуються.',

@@ -29,6 +29,10 @@ body {
   color: var(--palette-ink);
   border: 1px solid var(--palette-line);
 }
+/* The middle toolbar anchor only needs space when it contains the menu. */
+#game-page:not([data-gc-toolbar-floating]) #seats {
+  column-gap: 0;
+}
 .seat {
   flex: 1;
   align-self: stretch;

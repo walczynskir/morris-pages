@@ -1,6 +1,6 @@
-import { boards } from './boards.js?v=0.6.2';
-import { actions } from './engine.js?v=0.6.2';
-import { mountDrag } from './drag.js?v=0.6.2';
+import { boards } from './boards.js?v=0.6.3';
+import { actions } from './engine.js?v=0.6.3';
+import { mountDrag } from './drag.js?v=0.6.3';
 
 const geometry = new Map();
 function layout(b) {
