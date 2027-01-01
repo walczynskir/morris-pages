@@ -31,16 +31,19 @@ body {
 }
 .seat {
   flex: 1;
+  align-self: stretch;
   min-width: 0;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 0 6px;
-  padding: 4px 7px;
-  border-block-end: 3px solid transparent;
+  /* Keep the same space below the counters when the turn changes. */
+  padding: 4px 7px 6px;
+  border-block-end: 1px solid #888;
 }
 .seat[data-active] {
-  border-color: var(--palette-accent);
+  padding-block-end: 4px;
+  border-block-end: 3px solid var(--palette-accent);
   background: var(--palette-wash);
 }
 .seat .player-avatar-thumbnail {
